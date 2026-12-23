@@ -4,91 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>High Ownership — A Manifesto</title>
-<style>
-:root{--ink:#0a0a0a;--paper:#f3f1ec;--red:#ff3b1f;--grey:#8a8780;
---sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y proximity;background:var(--paper)}
-body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.screen{min-height:100vh;scroll-snap-align:start;position:relative;padding:28px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
-.dark{background:var(--ink);color:var(--paper)}
-.meta{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.top{position:absolute;top:28px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between}
-.bottom{position:absolute;bottom:28px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;color:var(--grey)}
-.big{font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.84;font-size:clamp(58px,13.5vw,230px)}
-.mid{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(40px,8vw,130px)}
-.red{color:var(--red)}
-.small{max-width:520px;font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin-top:36px;color:inherit;opacity:.75}
 
-/* hero load */
-.line{display:block;overflow:hidden}
-.line>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.85,.2,1) forwards}
-.l2>span{animation-delay:.08s}.l3>span{animation-delay:.16s}.l4>span{animation-delay:.55s}.l5>span{animation-delay:.63s}.l6>span{animation-delay:.71s}
-@keyframes up{to{transform:none}}
-.cursor{display:inline-block;width:.42em;height:.72em;background:var(--red);margin-left:.06em;vertical-align:baseline;animation:blink 1s steps(1) infinite 1.6s}
-@keyframes blink{50%{opacity:0}}
-.gap{height:.32em}
 
-/* ticker */
-.ticker{background:var(--red);color:var(--ink);overflow:hidden;padding:14px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.ticker div{display:flex;gap:40px;width:max-content;animation:run 22s linear infinite;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:28px}
-@keyframes run{to{transform:translateX(-50%)}}
-
-/* quote screen */
-.year{position:absolute;right:-2vw;bottom:-6vw;font-weight:900;font-size:42vw;letter-spacing:-.07em;line-height:.8;color:var(--red);opacity:.95;z-index:0}
-.quote{position:relative;z-index:1;max-width:1000px}
-.quote .mid{font-size:clamp(36px,6.4vw,104px)}
-
-/* excuses */
-.ex{position:relative;display:inline-block}
-.ex:after{content:"";position:absolute;left:-1%;top:50%;height:.11em;width:102%;background:var(--red);transform:rotate(-1.5deg)}
-.exs .mid{color:#b9b5ac;margin:.06em 0}
-.punch{color:var(--ink)!important;margin-top:.3em!important}
-
-/* rules */
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:46px;border-top:2px solid var(--paper)}
-.rule{padding:30px 30px 34px 0;border-bottom:2px solid #2a2a2a}
-.rule:nth-child(even){padding-left:30px;border-left:2px solid #2a2a2a}
-.rule .n{font-family:var(--mono);color:var(--red);font-size:13px}
-.rule h3{font-weight:900;text-transform:uppercase;letter-spacing:-.035em;font-size:clamp(26px,3.4vw,50px);line-height:.95;margin-top:14px}
-.rule p{margin-top:12px;color:var(--grey);font-size:16px;line-height:1.5;max-width:420px}
-
-/* close */
-.btn{display:inline-flex;align-items:center;gap:14px;margin-top:46px;padding:22px 30px;background:var(--ink);color:var(--paper);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:16px;text-decoration:none;transition:.25s;align-self:flex-start}
-.btn:hover{background:var(--red);color:var(--ink);transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
-
-/* scroll-driven reveals (Chrome/Edge; others show static) */
-@supports (animation-timeline:view()){
-  .reveal{animation:rev linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
-  @keyframes rev{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
-  .ex:after{width:0;animation:strike linear both;animation-timeline:view();animation-range:entry 60% cover 40%}
-  @keyframes strike{to{width:102%}}
-  .year{animation:drift linear both;animation-timeline:view()}
-  @keyframes drift{from{transform:translateY(25%)}to{transform:translateY(-10%)}}
-}
-@media(max-width:720px){.rules{grid-template-columns:1fr}.rule:nth-child(even){padding-left:0;border-left:0}.ticker div{font-size:20px}}
-</style>
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<main>
 
 <!-- 1 -->
-<section class="screen">
+<section class="screen hero">
   <div class="top meta"><span>High Ownership</span><span>No. 001 / A Manifesto</span></div>
   <h1 class="big">
     <span class="line"><span>Agency</span></span>
     <span class="line l2"><span>starts</span></span>
     <span class="line l3"><span>things.</span></span>
-    <span class="gap"></span>
     <span class="line l4"><span class="red">Ownership</span></span>
     <span class="line l5"><span>finishes</span></span>
-    <span class="line l6"><span>them.<i class="cursor"></i></span></span>
+    <span class="line l6"><span>them.<i class="cursor" aria-hidden="true"></i></span></span>
   </h1>
-  <div class="bottom meta"><span>highownership.com</span><span>Scroll ↓</span></div>
+  <div class="bottom meta"><span>highownership.com</span><span>Scroll <span aria-hidden="true">↓</span></span></div>
 </section>
 
 <div class="ticker"><div>
-  <span>Own the fix, not the shame</span><span>●</span><span>Answer before you're asked</span><span>●</span><span>Stay after the applause</span><span>●</span>
-  <span>Own the fix, not the shame</span><span>●</span><span>Answer before you're asked</span><span>●</span><span>Stay after the applause</span><span>●</span>
+  <span>Own the fix, not the shame</span><span aria-hidden="true">●</span><span>Answer before you're asked</span><span aria-hidden="true">●</span><span>Stay after the applause</span><span aria-hidden="true">●</span>
+  <span aria-hidden="true">Own the fix, not the shame</span><span aria-hidden="true">●</span><span aria-hidden="true">Answer before you're asked</span><span aria-hidden="true">●</span><span aria-hidden="true">Stay after the applause</span><span aria-hidden="true">●</span>
+  <span aria-hidden="true">Own the fix, not the shame</span><span aria-hidden="true">●</span><span aria-hidden="true">Answer before you're asked</span><span aria-hidden="true">●</span><span aria-hidden="true">Stay after the applause</span><span aria-hidden="true">●</span>
+  <span aria-hidden="true">Own the fix, not the shame</span><span aria-hidden="true">●</span><span aria-hidden="true">Answer before you're asked</span><span aria-hidden="true">●</span><span aria-hidden="true">Stay after the applause</span><span aria-hidden="true">●</span>
 </div></div>
 
 <!-- 2 -->
@@ -105,9 +47,9 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 </section>
 
 <!-- 4 -->
-<section class="screen" style="overflow:hidden">
+<section class="screen clip">
   <div class="top meta"><span>03</span><span>IBM training slide, c. 1979</span></div>
-  <div class="year">1979</div>
+  <div class="year" aria-hidden="true">1979</div>
   <div class="quote reveal">
     <h2 class="mid">"A computer can never be held accountable."</h2>
     <p class="small">We ignored the next line and let machines decide things anyway. The first line still holds: when an agent gets it wrong, a person gets the call.</p>
@@ -116,12 +58,12 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 
 <!-- 5 -->
 <section class="screen exs">
-  <div class="top meta"><span>04</span><span>Things owners don't say</span></div>
-  <h2 class="mid reveal"><span class="ex">Not my job.</span></h2>
-  <h2 class="mid reveal"><span class="ex">Blocked on another team.</span></h2>
-  <h2 class="mid reveal"><span class="ex">Mistakes were made.</span></h2>
-  <h2 class="mid reveal"><span class="ex">The AI wrote that part.</span></h2>
-  <h2 class="mid reveal punch">It did. <span class="red">You merged it.</span></h2>
+  <div class="top meta"><span>04</span><h2 class="label">Things owners don't say</h2></div>
+  <p class="mid reveal"><s class="ex">Not my job.</s></p>
+  <p class="mid reveal"><s class="ex">Blocked on another team.</s></p>
+  <p class="mid reveal"><s class="ex">Mistakes were made.</s></p>
+  <p class="mid reveal"><s class="ex">The AI wrote that part.</s></p>
+  <p class="mid reveal punch">It did. <span class="red">You merged it.</span></p>
 </section>
 
 <!-- 6 -->
@@ -140,9 +82,10 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 <section class="screen">
   <div class="top meta"><span>06</span><span>Sign it</span></div>
   <h2 class="big reveal">Be the one<br>who <span class="red">answers.</span></h2>
-  <a class="btn" href="#">Sign the manifesto <span>→</span></a>
+  <a class="btn" href="#">Sign the manifesto <span aria-hidden="true">→</span></a>
   <div class="bottom meta"><span>highownership.com</span><span>© 2026</span></div>
 </section>
 
+</main>
 </body>
 </html>
