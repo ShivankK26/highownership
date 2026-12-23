@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <style>
+    @font-face{font-family:"Inter";src:url("../assets/fonts/inter-latin-var.woff2") format("woff2");font-weight:400 900}
+    .t{font:900 116px "Inter",Arial,sans-serif;letter-spacing:-.055em}
+    .m{font:600 20px "Inter",Arial,sans-serif;letter-spacing:.06em}
+  </style>
+  <path fill="#f3f1ec" d="M0 0h1200v630H0z"/>
+  <g class="m" fill="#0a0a0a"><text x="56" y="68">HIGH OWNERSHIP</text><text x="1144" y="68" text-anchor="end">A MANIFESTO</text></g>
+  <g class="t" fill="#0a0a0a">
+    <text x="50" y="228">AGENCY</text>
+    <text x="50" y="328">STARTS THINGS.</text>
+    <text x="50" y="456" fill="#ff3b1f">OWNERSHIP</text>
+    <text x="50" y="556">FINISHES THEM.</text>
+  </g>
+  <path id="cursor" fill="#ff3b1f" d="M918 472h46v84h-46z"/>
+</svg>
