@@ -4,7 +4,7 @@
 
 A one-page manifesto about accountability in the AI era. A sister idea to [highagency.com](https://highagency.com).
 
-It is a plain static site: one HTML file and one stylesheet. There is no framework, build step or JavaScript. The scroll reveals use CSS scroll-driven animations. Browsers without support, and visitors who prefer reduced motion, see the same page without them.
+It is a plain static site: one HTML file, one stylesheet and one small script for signing. There is no framework or build step. The scroll reveals use CSS scroll-driven animations. Browsers without support, and visitors who prefer reduced motion, see the same page without them.
 
 ## Run it locally
 
@@ -19,6 +19,7 @@ Then open <http://localhost:8000>. `npx serve .` works too.
 ```
 index.html                  the page and its meta tags
 assets/css/style.css        all styles
+assets/js/sign.js           the signature pad, photo clean-up and poster export
 assets/fonts/               Inter, self-hosted and subset, with its licence
 assets/img/                 favicon and social card
 design/og.svg               source for the social card (not deployed)
@@ -28,6 +29,10 @@ vercel.json                 clean URLs, cache and security headers
 The font file only contains Latin characters, arrows and the ticker dot. Fonts are cached for a year, so rename the file if you replace it.
 
 To update the social card, edit `design/og.svg`, open it in a browser through the local server, and save a 1200x630 screenshot as `assets/img/og.png`.
+
+## Signing
+
+Visitors draw a signature or upload a photo of one. The script strips the paper out of the photo, inks the signature onto the last screen, and can export a signed poster. The signature is kept in `localStorage` and never leaves the browser, so nobody else sees it.
 
 ## Deploy
 
@@ -42,7 +47,7 @@ The canonical and social card URLs point to `https://highownership.com/`, so lin
 
 Not built yet:
 
-- **Sign the manifesto:** a counter of people who have signed. The button is a placeholder for now.
+- **Public signatures:** a counter and a wall of everyone who has signed. This needs a backend and moderation.
 - **Excuse Translator:** turns an excuse into what an owner would say.
 - **Who owns it?:** a vote on who answers for real AI agent mistakes.
 

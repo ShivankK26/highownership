@@ -58,11 +58,45 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .rule p{margin-top:12px;color:var(--grey);font-size:16px;line-height:1.5;max-width:420px}
 
 /* close */
-.btn{display:inline-flex;align-items:center;gap:14px;margin-top:46px;padding:22px 30px;background:var(--ink);color:var(--paper);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:16px;text-decoration:none;transition:.25s;align-self:flex-start}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:46px;padding:22px 30px;background:var(--ink);color:var(--paper);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:16px;font-family:inherit;border:0;cursor:pointer;text-decoration:none;transition:.25s;align-self:flex-start}
 .btn:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .btn:hover{background:var(--red);color:var(--ink);transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
 
+.by a{color:inherit;text-transform:none;text-underline-offset:3px}
+.by a:hover{color:var(--ink)}
+
+/* signing */
+[hidden]{display:none!important}
+@media (scripting:none){#sign-open{display:none}}
+.link{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.link:disabled{opacity:.4;cursor:default}
+.link:focus-visible,.by a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+.actions .btn{margin-top:0}
+.actions .link{font-size:13px;padding:12px 8px}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:disabled{background:#d5d2ca;color:#6c6963;cursor:default;transform:none;box-shadow:none}
+.signed .big{font-size:clamp(min(58px,14.8vw),min(13.5vw,15vh),230px)}
+.done{width:min(620px,100%);margin-top:28px}
+#signature{height:clamp(110px,19vh,190px);border-bottom:3px solid var(--ink);padding-bottom:6px}
+#signature svg{display:block;width:100%;height:100%;overflow:visible}
+#signature path,#pad-ink path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.signed-on{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}
+dialog{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:22px clamp(16px,3vw,32px) 26px;background:var(--paper);color:var(--ink);border:0;overflow:auto}
+dialog::backdrop{background:rgba(10,10,10,.88)}
+html:has(dialog[open]){overflow:hidden}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#pad{display:block;width:100%;aspect-ratio:5/2;border:2px solid var(--ink);cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad-line,.pad-x{fill:none;stroke:var(--ink);stroke-width:2}
+.pad-note{font-size:14px;line-height:1.45;color:var(--grey-dark);min-height:1.45em;margin:12px 0}
+
 /* scroll-driven reveals (Chrome/Edge; others show static) */
+@media (prefers-reduced-motion:no-preference){
+  .replay{stroke-dasharray:1 2;stroke-dashoffset:1.02;animation:write linear forwards}
+  @keyframes write{to{stroke-dashoffset:0}}
+  .wipe{animation:wipe 1.3s .25s cubic-bezier(.5,.1,.3,1) both}
+  @keyframes wipe{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -5% -10% 0)}}
+}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
   .reveal{animation:rev linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
   @keyframes rev{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
@@ -71,7 +105,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   .year{animation:drift linear both;animation-timeline:view()}
   @keyframes drift{from{transform:translateY(25%)}to{transform:translateY(-10%)}}
 }}
-@media(max-width:720px){.rules{grid-template-columns:1fr}.rule:nth-child(even){padding-left:0;border-left:0}.ticker div{font-size:20px}}
+@media(max-width:720px){.rules{grid-template-columns:1fr}.rule:nth-child(even){padding-left:0;border-left:0}.ticker div{font-size:20px}.close .bottom{flex-wrap:wrap;row-gap:4px}.by{order:-1;width:100%}.actions .btn{padding:18px 20px;font-size:14px}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-snap-type:none}
